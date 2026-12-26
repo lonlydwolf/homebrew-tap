@@ -4,9 +4,6 @@
 
 Homebrew casks for my apps. Currently: **[Animetro](https://github.com/lonlydwolf/animetro)**, anime watch orders as metro lines with live AniList data.
 
-> [!IMPORTANT]
-> **This tap and the apps in it were created entirely by AI** (Claude Opus 5.5), at the owner's direction. They have not had a human code review.
-
 ## Install
 
 ```sh
