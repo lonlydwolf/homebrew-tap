@@ -12,7 +12,10 @@ brew install --cask lonlydwolf/tap/animetro
 
 Using the full name trusts just this cask ([Homebrew tap trust](https://docs.brew.sh/Tap-Trust)); there's no separate `brew tap` step.
 
-Animetro isn't notarized by Apple (that needs a paid developer account), and Homebrew keeps macOS's quarantine on downloaded apps on purpose. So the first time you open it, macOS asks you to confirm: **right-click Animetro in Applications › Open**, or **System Settings › Privacy & Security › Open Anyway**. You only do this once per version.
+Animetro isn't notarized by Apple (that needs a paid developer account), and Homebrew keeps macOS's quarantine on downloaded apps on purpose. So macOS stops each new version the first time you open it:
+
+- **macOS 15 or later**: open Animetro, click **Done**, then go to System Settings › Privacy & Security, scroll down, click **Open Anyway** and confirm.
+- **macOS 13 or 14**: right-click Animetro in Applications › **Open** › **Open**.
 
 ## Update and remove
 
@@ -24,7 +27,7 @@ brew uninstall --cask --zap animetro         # also removes its data (~/Library/
 
 ## How this tap stays current
 
-- [`update.yml`](.github/workflows/update.yml) runs daily (and on demand): if Animetro has a newer GitHub release, it downloads it, checks it against the release's published SHA-256, updates the cask's version and checksum, runs Homebrew's audit and commits the change.
+- [`update.yml`](.github/workflows/update.yml) runs daily (and on demand): if Animetro has a newer GitHub release, it downloads the `.dmg`, checks it against the release's published SHA-256, updates the cask's version and checksum, runs Homebrew's audit and commits the change.
 - [`tests.yml`](.github/workflows/tests.yml) runs `brew style`, `brew audit --strict --online` and a real install and uninstall on every push and pull request.
 
 ## License

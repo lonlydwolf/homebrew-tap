@@ -46,14 +46,14 @@ jobs:
           VERSION: ${{ steps.check.outputs.latest }}
         run: |
           base="https://github.com/lonlydwolf/animetro/releases/download/v$VERSION"
-          curl -sSfL -o app.zip "$base/Animetro-$VERSION-macOS.zip"
-          sha=$(curl -sSfL "$base/Animetro-$VERSION-macOS.zip.sha256" | cut -d' ' -f1)
+          curl -sSfL -o app.dmg "$base/Animetro-$VERSION-macOS.dmg"
+          sha=$(curl -sSfL "$base/Animetro-$VERSION-macOS.dmg.sha256" | cut -d' ' -f1)
           if ! [[ "$sha" =~ ^[0-9a-f]{64}$ ]]; then
             echo "::error::The release's .sha256 file doesn't hold a SHA-256."
             exit 1
           fi
-          echo "$sha  app.zip" | shasum -a 256 -c -
-          rm app.zip
+          echo "$sha  app.dmg" | shasum -a 256 -c -
+          rm app.dmg
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       # Commits pushed with the workflow token don't start other workflows, so this job runs tests.yml's checks itself.
       - name: Update the cask, audit it and test an install
@@ -80,5 +80,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qam "chore: update animetro to $VERSION" -m "Version and SHA-256 from the v$VERSION GitHub release, verified against the downloaded zip, audited with brew audit --strict --online and test-installed."
+          git commit -qam "chore: update animetro to $VERSION" -m "Version and SHA-256 from the v$VERSION GitHub release, verified against the downloaded .dmg, audited with brew audit --strict --online and test-installed."
           git push
